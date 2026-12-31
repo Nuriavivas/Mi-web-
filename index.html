@@ -29,7 +29,7 @@ h2{text-align:center}
 .amazon{display:inline-block;background:#ff9900;color:#111;padding:14px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px;margin:8px 0 28px}
 .tarjeta{background:#fff8f0;border-radius:14px;padding:22px;text-align:center;box-shadow:0 3px 12px #0002}
 .precio{font-size:34px;font-weight:bold}
-.whatsapp{display:inline-block;background:#25d366;color:#fff;padding:15px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}.contra{display:none}.libro img{cursor:pointer}
+.whatsapp{display:inline-block;background:#25d366;color:#fff;padding:15px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}.libro img:nth-of-type(even){display:none}.libro img{cursor:pointer}
 </style>
 </head>
 <body>
@@ -153,7 +153,7 @@ h2{text-align:center}
 const menu=document.getElementById('menu');
 document.getElementById('btn').onclick=()=>menu.classList.add('abierto');
 document.getElementById('cerrar').onclick=()=>menu.classList.remove('abierto');
-document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('abierto'));document.querySelectorAll('.contra').forEach(c=>{let p=c.previousElementSibling;let f=()=>{let v=c.style.display=='block';c.style.display=v?'none':'block';p.style.display=v?'':'none'};p.onclick=f;c.onclick=f});
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('abierto'));document.querySelectorAll('.libro img:nth-of-type(even)').forEach(c=>{let p=c.previousElementSibling;let f=()=>{let v=c.style.display=='block';c.style.display=v?'none':'block';p.style.display=v?'':'none'};p.onclick=f;c.onclick=f});
 </script>
 </body>
 </html>
