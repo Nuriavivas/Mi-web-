@@ -8,21 +8,22 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
-body{font-family:Georgia,serif;margin:0;color:#222;background:#fff8f0}
-header{position:fixed;top:0;left:0;right:0;background:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px #0002;z-index:10}
+body{font-family:Georgia,serif;margin:0;color:#222;background:#fff}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;padding:8px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px #0002;z-index:10}
 #btn{font-size:28px;background:none;border:0;cursor:pointer}
 header b{letter-spacing:2px}
-header small{display:block;letter-spacing:4px;color:#888}
 #menu{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#fff;z-index:20;transition:.3s;padding:70px 25px;box-shadow:2px 0 12px #0003}
 #menu.abierto{left:0}
 #menu a{display:block;padding:14px 0;color:#222;text-decoration:none;font-size:19px;border-bottom:1px solid #eee}
 #cerrar{position:absolute;top:15px;right:20px;font-size:26px;background:none;border:0}
-main{padding:110px 20px 40px;max-width:800px;margin:auto}
-section{padding:35px 0;border-bottom:1px solid #e8dcc8;scroll-margin-top:90px}
-h1,h2{text-align:center}
+main{padding-top:56px;max-width:800px;margin:auto}
+section{padding:30px 20px;border-bottom:1px solid #e8dcc8;scroll-margin-top:60px}
+#inicio{padding:0;border:0}
+#inicio img{width:100%;display:block}
+h2{text-align:center}
 .libro{text-align:center}
-.libro img{width:240px;max-width:80%;border-radius:8px;box-shadow:0 4px 14px #0004;cursor:pointer}
-.tarjeta{background:#fff;border-radius:14px;padding:22px;text-align:center;box-shadow:0 3px 12px #0002}
+.libro img{width:280px;max-width:85%;border-radius:8px;box-shadow:0 4px 14px #0004;cursor:pointer;margin:12px 0}
+.tarjeta{background:#fff8f0;border-radius:14px;padding:22px;text-align:center;box-shadow:0 3px 12px #0002}
 .precio{font-size:34px;font-weight:bold}
 .whatsapp{display:inline-block;background:#25d366;color:#fff;padding:15px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}
 </style>
@@ -31,16 +32,16 @@ h1,h2{text-align:center}
 
 <header>
 <button id="btn">☰</button>
-<div><b>NURIA VIVAS FREJO</b><small>ESCRITORA</small></div>
+<b>NURIA VIVAS FREJO</b>
 </header>
 
 <nav id="menu">
 <button id="cerrar">✕</button>
 <a href="#inicio">Inicio</a>
-<a href="#sobre-mi">Sobre mí</a>
 <a href="#deja-vu">Déjà Vu de Juventud</a>
 <a href="#jonas">Jonás Turbo</a>
 <a href="#brujilla">La Brujilla</a>
+<a href="#sobre-mi">Sobre mí</a>
 <a href="#eventos">Eventos</a>
 <a href="#novedades">Novedades</a>
 <a href="#ofertas">Ofertas</a>
@@ -48,16 +49,38 @@ h1,h2{text-align:center}
 </nav>
 
 <main>
-<section id="inicio" class="libro">
-<h1>Nuria Vivas Frejo</h1>
-<p>Escritora de novela, cuentos infantiles y poesía.</p>
-<p>Toca una portada para ir a su libro.</p>
-<a href="#deja-vu"><img src="tomo1.jpg"></a>
-<p><b>Déjà Vu de Juventud</b></p>
-<a href="#jonas"><img src="jonas.jpg"></a>
-<p><b>Jonás Turbo</b></p>
-<a href="#brujilla"><img src="brujilla.jpg"></a>
-<p><b>La Brujilla</b></p>
+<section id="inicio">
+<img src="encabezado.png" alt="Nuria Vivas Frejo">
+</section>
+
+<section id="deja-vu" class="libro">
+<h2>Saga Déjà Vu de Juventud</h2>
+<p>Toca una portada para ver su contraportada.</p>
+<img src="dejavu1.jpg" data-contra="contratomo1.jpg" onclick="girar(this)">
+<p><b>Tomo 1</b></p>
+<img src="dejavu2.jpg" data-contra="contratomo2.jpg" onclick="girar(this)">
+<p><b>Tomo 2</b></p>
+<img src="dejavu3.jpg" data-contra="contratomo3.jpg" onclick="girar(this)">
+<p><b>Tomo 3</b></p>
+<p>Amor, drama y fantasía.</p>
+</section>
+
+<section id="jonas" class="libro">
+<h2>Jonás Turbo</h2>
+<img src="jonas1.jpg" data-contra="contrajonas1.jpg" onclick="girar(this)">
+<p><b>Cuento 1</b></p>
+<img src="jonas2.jpg" data-contra="contrajonas2.jpg" onclick="girar(this)">
+<p><b>Cuento 2</b></p>
+<img src="jonas3.jpg" data-contra="contrajonas3.jpg" onclick="girar(this)">
+<p><b>Cuento 3</b></p>
+<p>Aventuras, travesuras y ciencia ficción.</p>
+</section>
+
+<section id="brujilla" class="libro">
+<h2>La Brujilla</h2>
+<img src="brujilla1.jpg" data-contra="contrabrujilla1.jpg" onclick="girar(this)">
+<img src="brujilla2.jpg" data-contra="contrabrujilla2.jpg" onclick="girar(this)">
+<p>Cuentos cortos para niños de 2 a 7 años.</p>
 </section>
 
 <section id="sobre-mi">
@@ -66,24 +89,6 @@ h1,h2{text-align:center}
 <p>Aunque no ha dejado de escribir, durante los últimos años se ha dedicado a su familia. Es madre de tres hijos y abuela de cinco nietos, que le dan ideas constantemente. Su nieta pequeña ha sido la que le ha inspirado para escribir la colección de La Brujilla, cuentos cortos para niños de entre 2 y 7 años, donde podrán aprender los ciclos de la vida, los días de la semana, las estaciones del año, las emociones y mucho más.</p>
 <p>También es autora de un libro de poesía titulado Poemas del deseo, que está disponible en su página de Amazon.</p>
 <p>En la actualidad está escribiendo una novela titulada El secreto de la isla, que estará disponible muy pronto.</p>
-</section>
-
-<section id="deja-vu" class="libro">
-<h2>Déjà Vu de Juventud</h2>
-<img src="tomo1.jpg" data-contra="contra-tomo1.jpg" onclick="girar(this)">
-<p>Amor, drama y fantasía.</p>
-</section>
-
-<section id="jonas" class="libro">
-<h2>Jonás Turbo</h2>
-<img src="jonas.jpg" data-contra="contra-jonas.jpg" onclick="girar(this)">
-<p>Aventuras, travesuras y ciencia ficción.</p>
-</section>
-
-<section id="brujilla" class="libro">
-<h2>La Brujilla</h2>
-<img src="brujilla.jpg" data-contra="contra-brujilla.jpg" onclick="girar(this)">
-<p>Cuentos cortos para niños de 2 a 7 años.</p>
 </section>
 
 <section id="eventos">
