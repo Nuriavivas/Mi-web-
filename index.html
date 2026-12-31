@@ -3,94 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuria Vivas Frejo - Mis Libros</title>
+<title>Nuria Vivas Frejo - Escritora</title>
 <style>
-  body { font-family: Arial, sans-serif; margin:0; background:#fff8ee; color:#222; text-align:center; }
-  header { background:#2b3a8f; color:white; padding:40px 20px; }
-  header h1 { margin:0; font-size:38px; }
-  header p { font-size:18px; }
-  section { padding:35px 15px; }
-  h2 { font-size:30px; color:#2b3a8f; }
-  .libros { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; }
-  .libro { background:white; width:220px; padding:15px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
-  .libro img { width:100%; border-radius:8px; }
-  .libro h3 { font-size:17px; margin:12px 0 5px; }
-  .libro p { margin:0 0 12px; color:#555; font-size:14px; }
-  .boton { display:inline-block; background:#ff9900; color:#111; font-weight:bold; text-decoration:none; padding:10px 16px; border-radius:8px; }
-  .boton:hover { background:#e88b00; }
-  footer { background:#222; color:white; padding:25px; margin-top:20px; }
+body{font-family:Georgia,serif;margin:0;color:#222;background:#fff8f0}
+header{position:fixed;top:0;left:0;right:0;background:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px #0002;z-index:10}
+#btn{font-size:28px;background:none;border:0;cursor:pointer}
+header b{letter-spacing:2px}
+header small{display:block;letter-spacing:4px;color:#888}
+#menu{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#fff;z-index:20;transition:.3s;padding:70px 25px;box-shadow:2px 0 12px #0003}
+#menu.abierto{left:0}
+#menu a{display:block;padding:14px 0;color:#222;text-decoration:none;font-size:19px;border-bottom:1px solid #eee}
+#cerrar{position:absolute;top:15px;right:20px;font-size:26px;background:none;border:0}
+main{padding:110px 20px 40px;max-width:800px;margin:auto}
+section{padding:35px 0;border-bottom:1px solid #e8dcc8}
+h1,h2{text-align:center}
+.libro{text-align:center}
+.libro img{width:240px;max-width:80%;border-radius:8px;box-shadow:0 4px 14px #0004;cursor:pointer}
+.tarjeta{background:#fff;border-radius:14px;padding:22px;text-align:center;box-shadow:0 3px 12px #0002}
+.precio{font-size:34px;font-weight:bold}
+.whatsapp{display:inline-block;background:#25d366;color:#fff;padding:15px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Nuria Vivas Frejo</h1>
-  <p>Cuentos y novelas para soñar, reír y emocionarse</p>
+<button id="btn">☰</button>
+<div><b>NURIA VIVAS FREJO</b><small>ESCRITORA</small></div>
 </header>
-<img src="encabezado.png" alt="Nuria Vivas Frejo y sus libros" style="width:100%;display:block;">
 
-<section>
-  <h2>Deja Vu de Juventud</h2>
-  <div class="libros">
-    <div class="libro">
-      <img src="dejavu1.png" alt="Deja Vu de Juventud Tomo I">
-      <h3>Deja Vu de Juventud</h3><p>Tomo I - Raíces de una Rebelión</p>
-      <a class="boton" href="https://www.amazon.es/s?k=Deja+Vu+de+Juventud+Tomo+1+Raices+de+una+Rebelion+Nuria+Vivas+Frejo" target="_blank">Comprar en Amazon</a>
-    </div>
-    <div class="libro">
-      <img src="dejavu2.png" alt="Deja Vu de Juventud Tomo II">
-      <h3>Deja Vu de Juventud</h3><p>Tomo II - Frente a la Adversidad</p>
-      <a class="boton" href="https://www.amazon.es/s?k=Deja+Vu+de+Juventud+Tomo+2+Frente+a+la+Adversidad+Nuria+Vivas+Frejo" target="_blank">Comprar en Amazon</a>
-    </div>
-    <div class="libro">
-      <img src="dejavu3.png" alt="Deja Vu de Juventud Tomo III">
-      <h3>Deja Vu de Juventud</h3><p>Tomo III - La Tormenta Emocional</p>
-      <a class="boton" href="https://www.amazon.es/s?k=Deja+Vu+de+Juventud+Tomo+3+La+Tormenta+Emocional+Nuria+Vivas+Frejo" target="_blank">Comprar en Amazon</a>
-    </div>
-  </div>
+<nav id="menu">
+<button id="cerrar">✕</button>
+<a href="#inicio">Inicio</a>
+<a href="#sobre-mi">Sobre mí</a>
+<a href="#deja-vu">Déjà Vu de Juventud</a>
+<a href="#jonas">Jonás Turbo</a>
+<a href="#brujilla">La Brujilla</a>
+<a href="#eventos">Eventos</a>
+<a href="#novedades">Novedades</a>
+<a href="#ofertas">Ofertas</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<main>
+<section id="inicio">
+<h1>Nuria Vivas Frejo</h1>
+<p style="text-align:center">Escritora de novela, cuentos infantiles y poesía.</p>
+<p style="text-align:center">Toca una portada para ver su contraportada.</p>
 </section>
 
-<section>
-  <h2>Jonás Turbo</h2>
-  <div class="libros">
-    <div class="libro">
-      <img src="jonas1.png" alt="Jonás Turbo Tomo 1">
-      <h3>Jonás Turbo</h3><p>Tomo 1</p>
-      <a class="boton" href="https://www.amazon.es/s?k=Jonas+Turbo+1+Nuria+Vivas+Frejo" target="_blank">Comprar en Amazon</a>
-    </div>
-    <div class="libro">
-      <img src="jonas2.png" alt="Jonás Turbo Tomo 2">
-      <h3>Jonás Turbo</h3><p>Tomo 2</p>
-      <a class="boton" href="https://www.amazon.es/s?k=Jonas+Turbo+2+Nuria+Vivas+Frejo" target="_blank">Comprar en Amazon</a>
-    </div>
-    <div class="libro">
-      <img src="jonas3.png" alt="Jonás Turbo Tomo 3">
-      <h3>Jonás Turbo</h3><p>Tomo 3</p>
-      <a class="boton" href="https://amzn.eu/d/0c3XwDxB" target="_blank">Comprar en Amazon</a>
-    </div>
-  </div>
+<section id="sobre-mi">
+<h2>Sobre mí</h2>
+<p>Nuria Vivas Frejo es una escritora polifacética, de mente inquieta y creativa. Sus novelas Déjà Vu de Juventud, que consta de tres tomos, y Jonás Turbo, que consta de tres cuentos, los escribió entre sus 18 y 25 años. Ahora, a sus 43, ha querido rescatarlas del cajón del olvido para darles una nueva oportunidad. Una historia de amor, drama y fantasía en Déjà Vu de Juventud y una historia de aventuras, travesuras y ciencia ficción en Jonás Turbo.</p>
+<p>Aunque no ha dejado de escribir, durante los últimos años se ha dedicado a sus hijos, ya que es madre de tres. La pequeña ha sido la que le ha inspirado para escribir la colección de La Brujilla, cuentos cortos para niños de entre 2 y 7 años, donde podrán aprender los ciclos de la vida, los días de la semana, las estaciones del año, las emociones y mucho más.</p>
+<p>También es autora de un libro de poesía titulado Poemas del deseo, que está disponible en su página de Amazon.</p>
+<p>En la actualidad está escribiendo una novela titulada El secreto de la isla, que estará disponible muy pronto.</p>
 </section>
 
-<section>
-  <h2>La Brujilla</h2>
-  <div class="libros">
-    <div class="libro">
-      <img src="brujilla1.png" alt="La Brujilla y su amigo Stroich">
-      <h3>La Brujilla</h3><p>Y su amigo Stroich</p>
-      <a class="boton" href="https://www.amazon.es/s?k=LA+BRUJILLA+Y+SU+AMIGO+STROICH+VIVAS+FREJO" target="_blank">Comprar en Amazon</a>
-    </div>
-    <div class="libro">
-      <img src="brujilla2.png" alt="La Brujilla Tomo 2">
-      <h3>La Brujilla</h3><p>Tomo 2</p>
-      <a class="boton" href="https://www.amazon.es/s?k=La+Brujilla+2+Nuria+Vivas+Frejo" target="_blank">Comprar en Amazon</a>
-    </div>
-  </div>
+<section id="deja-vu" class="libro">
+<h2>Déjà Vu de Juventud</h2>
+<img src="tomo1.jpg" data-contra="contra-tomo1.jpg" onclick="girar(this)">
+<p>Amor, drama y fantasía.</p>
 </section>
 
-<script>document.querySelectorAll('img').forEach(function(i){var m={'dejavu1.png':'contra-tomo1.jpg','dejavu2.png':'contra-tomo2.jpg','dejavu3.png':'contra-tomo3.jpg','jonas1.png':'jonas-contra1.jpg','jonas2.png':'jonas-contra2.jpg','jonas3.png':'jonas-contra3.jpg','brujilla1.png':'brujilla-contra1.jpg','brujilla2.png':'brujilla-contra2.jpg'};var f=i.getAttribute('src');if(m[f]){i.style.cursor='pointer';i.onclick=function(){i.src=i.src.includes('contra')?f:m[f];};}});</script>
-<footer>
-  <p>© Nuria Vivas Frejo</p>
-</footer>
+<section id="jonas" class="libro">
+<h2>Jonás Turbo</h2>
+<img src="jonas.jpg" data-contra="contra-jonas.jpg" onclick="girar(this)">
+<p>Aventuras, travesuras y ciencia ficción.</p>
+</section>
 
+<section id="brujilla" class="libro">
+<h2>La Brujilla</h2>
+<img src="brujilla.jpg" data-contra="contra-brujilla.jpg" onclick="girar(this)">
+<p>Cuentos cortos para niños de 2 a 7 años.</p>
+</section>
+
+<section id="eventos">
+<h2>Eventos</h2>
+<div class="tarjeta">
+<h3>Mundos de Tinta Murcia 2027</h3>
+<p><b>Viernes 19 de febrero</b><br>16:00 a 20:30</p>
+<p><b>Sábado 20 de febrero</b><br>10:00 a 20:30</p>
+<p>C.C. Thader<br>Av. Juan de Borbón, Churra, Murcia</p>
+</div>
+</section>
+
+<section id="novedades">
+<h2>Novedades</h2>
+<div class="tarjeta">
+<h3>¡Nos vemos en Murcia!</h3>
+<p>Estaré en Mundos de Tinta Murcia 2027, el 19 y 20 de febrero en el C.C. Thader.</p>
+</div>
+</section>
+
+<section id="ofertas">
+<h2>Ofertas</h2>
+<div class="tarjeta">
+<h3>Los 3 cuentos de Jonás Turbo</h3>
+<p>Tapa blanda</p>
+<p class="precio">35 €</p>
+<p>En Amazon saldrían a 37,44 €.<br>Envío gratis en España.<br>Pago por Bizum al 744 60 80 08.</p>
+<a class="whatsapp" href="https://wa.me/34744608008?text=Hola%20Nuria%2C%20quiero%20la%20oferta%20de%20los%203%20cuentos%20de%20Jon%C3%A1s%20Turbo%20por%2035%20%E2%82%AC">Pedir por WhatsApp</a>
+</div>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<p style="text-align:center">
+<a class="whatsapp" href="https://wa.me/34744608008">WhatsApp 744 60 80 08</a>
+</p>
+</section>
+</main>
+
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('btn').onclick=()=>menu.classList.add('abierto');
+document.getElementById('cerrar').onclick=()=>menu.classList.remove('abierto');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('abierto'));
+function girar(img){
+  const actual=img.getAttribute('src');
+  img.src=img.dataset.contra;
+  img.dataset.contra=actual;
+}
+</script>
 </body>
 </html>
