@@ -218,5 +218,37 @@ document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.rem
     },500);
   };
 })();
+<script>
+(function(){
+  function limpio(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  var todos=document.querySelectorAll('body *');
+  var titulo=null;
+  for(var i=0;i<todos.length;i++){
+    var t=limpio(todos[i].textContent).trim();
+    if(t.indexOf('capitulo 1')===0 && t.length<80){titulo=todos[i];}
+  }
+  var parrafos=Array.from(document.querySelectorAll('p')).filter(function(p){
+    return p.textContent.trim().length>40 && (!titulo || (titulo.compareDocumentPosition(p)&4));
+  });
+  var boton=document.createElement('button');
+  boton.textContent='🎧 Escuchar el capítulo';
+  boton.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;padding:14px 22px;font-size:18px;border:none;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap;';
+  document.body.appendChild(boton);
+  boton.onclick=function(){
+    if(speechSynthesis.speaking){speechSynthesis.cancel();boton.textContent='🎧 Escuchar el capítulo';return;}
+    var texto=parrafos.map(function(p){return p.textContent.trim();}).join('. ');
+    var trozos=texto.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[texto];
+    var voz=speechSynthesis.getVoices().find(function(v){return v.lang && v.lang.toLowerCase().indexOf('es')===0;});
+    trozos.forEach(function(trozo){
+      var u=new SpeechSynthesisUtterance(trozo.trim());
+      u.lang='es-ES';u.rate=0.95;if(voz)u.voice=voz;
+      speechSynthesis.speak(u);
+    });
+    boton.textContent='⏹️ Parar';
+    var reloj=setInterval(function(){
+      if(!speechSynthesis.speaking){boton.textContent='🎧 Escuchar el capítulo';clearInterval(reloj);}
+    },500);
+  };
+})();
 </script></html>
  
