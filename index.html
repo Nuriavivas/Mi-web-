@@ -168,6 +168,7 @@ document.getElementById('btn').onclick=()=>menu.classList.add('abierto');
 document.getElementById('cerrar').onclick=()=>menu.classList.remove('abierto');
 document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('abierto'));document.querySelectorAll('.libro img:nth-of-type(even)').forEach(c=>{let p=c.previousElementSibling;let f=()=>{let v=c.style.display=='block';c.style.display=v?'none':'block';p.style.display=v?'':'none'};p.onclick=f;c.onclick=f});
 </script>
+ <audio id="musica" src="the_mountain-cosmic-study-143288.mp3" loop></audio><script>const m=document.getElementById('musica');document.addEventListener('pointerdown',e=>{if(e.target.closest('summary')){m.pause()}else if(m.paused){m.play()}},true);</script>
 </body>
 </html>
  
