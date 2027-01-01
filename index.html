@@ -266,4 +266,46 @@ btn.style.display='inline-block';
 if(target){target.parentNode.insertBefore(btn,target.nextSibling);}
 })();
 </script></html>
+<script>
+(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.indexOf('Escuchar')>-1) b.remove();
+  });
+  var enlace=document.querySelector('a[href="capitulo1.html"]');
+  var btn=document.createElement('button');
+  btn.textContent='🎧 Escuchar el capítulo';
+  btn.style.cssText='display:block;margin:10px 0;padding:12px 20px;font-size:16px;cursor:pointer;';
+  if(enlace) enlace.parentNode.insertBefore(btn,enlace);
+  else document.body.appendChild(btn);
+  btn.onclick=function(){
+    if(speechSynthesis.speaking){
+      speechSynthesis.cancel();
+      btn.textContent='🎧 Escuchar el capítulo';
+      return;
+    }
+    fetch('capitulo1.html').then(function(r){return r.text();}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      var els=Array.from(doc.querySelectorAll('h1,h2,h3,p'));
+      var dentro=false, partes=[];
+      els.forEach(function(el){
+        var t=el.textContent.trim();
+        if(!dentro && t.toLowerCase().indexOf('gritos en silencio')>-1){ dentro=true; partes.push(t); return; }
+        if(dentro && t) partes.push(t);
+      });
+      var texto=partes.join('. ');
+      var trozos=texto.match(/[^.!?…]+[.!?…]+/g)||[texto];
+      var voz=speechSynthesis.getVoices().find(function(v){return v.lang.indexOf('es')===0;});
+      trozos.forEach(function(trozo){
+        var u=new SpeechSynthesisUtterance(trozo);
+        u.lang='es-ES'; u.rate=0.95; if(voz) u.voice=voz;
+        speechSynthesis.speak(u);
+      });
+      btn.textContent='⏹ Parar';
+      var reloj=setInterval(function(){
+        if(!speechSynthesis.speaking){ btn.textContent='🎧 Escuchar el capítulo'; clearInterval(reloj); }
+      },500);
+    });
+  };
+})();
+</script>
  
