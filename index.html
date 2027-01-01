@@ -170,6 +170,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.rem
 </script>
  <audio id="musica" src="the_mountain-cosmic-study-143288.mp3" loop></audio><script>const m=document.getElementById('musica');document.addEventListener('pointerdown',e=>{if(e.target.closest('summary')){m.pause()}else if(m.paused){m.play()}},true);</script>
  <button id="btnMusica" style="position:fixed;right:15px;bottom:15px;z-index:99;font-size:24px;border:0;border-radius:50%;width:55px;height:55px;background:#fff;box-shadow:0 3px 10px #0004">🔊</button><script>const b=document.getElementById('btnMusica');addEventListener('pointerdown',e=>{if(e.target===b)e.stopPropagation()},true);b.onclick=()=>{if(m.paused){m.play();b.textContent='🔊'}else{m.pause();b.textContent='🔇'}};</script>
+ <a href="https://wa.me/?text=Mira%20la%20web%20de%20Nuria%20Vivas%20Frejo%20%F0%9F%93%9A%0Ahttps%3A%2F%2Feduardoherruzo.github.io%2Flibros-educativos%2F" target="_blank" style="position:fixed;left:15px;bottom:15px;z-index:99;background:#25d366;color:#fff;text-decoration:none;font-weight:bold;padding:14px 18px;border-radius:30px;box-shadow:0 3px 10px #0004">📲 Compartir</a>
 </body>
 </html>
  
