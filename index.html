@@ -169,6 +169,7 @@ document.getElementById('cerrar').onclick=()=>menu.classList.remove('abierto');
 document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('abierto'));document.querySelectorAll('.libro img:nth-of-type(even)').forEach(c=>{let p=c.previousElementSibling;let f=()=>{let v=c.style.display=='block';c.style.display=v?'none':'block';p.style.display=v?'':'none'};p.onclick=f;c.onclick=f});
 </script>
  <audio id="musica" src="the_mountain-cosmic-study-143288.mp3" loop></audio><script>const m=document.getElementById('musica');document.addEventListener('pointerdown',e=>{if(e.target.closest('summary')){m.pause()}else if(m.paused){m.play()}},true);</script>
+ <button id="btnMusica" style="position:fixed;right:15px;bottom:15px;z-index:99;font-size:24px;border:0;border-radius:50%;width:55px;height:55px;background:#fff;box-shadow:0 3px 10px #0004">🔊</button><script>const b=document.getElementById('btnMusica');addEventListener('pointerdown',e=>{if(e.target===b)e.stopPropagation()},true);b.onclick=()=>{if(m.paused){m.play();b.textContent='🔊'}else{m.pause();b.textContent='🔇'}};</script>
 </body>
 </html>
  
