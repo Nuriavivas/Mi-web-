@@ -175,5 +175,48 @@ document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.rem
  <script>const o=document.getElementById('ofertas');o.querySelector('h3').insertAdjacentHTML('afterend','<p><b>✍️ Dedicados y firmados por la autora</b></p>');</script>
  <script>document.getElementById('ofertas').insertAdjacentHTML('afterend',`<section style="padding:20px"><h2>⭐ Lo que dicen los lectores</h2><div style="background:#fff;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0002"><p>⭐⭐⭐⭐⭐</p><p><b>“Hay historias que se leen y otras que se sienten.”</b></p><p>María Isabel · <i>Déjà vu de juventud</i></p></div><div style="background:#fff;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0002"><p>⭐⭐⭐⭐⭐</p><p><b>“Engancha desde el principio y te deja con muchas ganas de leer el siguiente.”</b></p><p>Núria de Haro · <i>Déjà vu de juventud. Tomo 1</i></p></div><div style="background:#fff;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0002"><p>⭐⭐⭐⭐⭐</p><p><b>“Resiliencia es la mejor palabra para definir esta novela.”</b></p><p>Cliente de Kindle · <i>Déjà vu de juventud</i></p></div><div style="background:#fff;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0002"><p>⭐⭐⭐⭐⭐</p><p><b>“Una historia dura y emotiva... transmite mucha cercanía y sentimiento.”</b></p><p>Vesi · <i>Déjà vu de juventud. Tomo 1</i></p></div><div style="background:#fff;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0002"><p>⭐⭐⭐⭐⭐</p><p><b>“Una aventura llena de magia y ternura. Un cuento precioso para disfrutar con los más pequeños.”</b></p><p>Vesi · <i>La Brujilla y su amigo Stroich</i></p></div><div style="background:#fff;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0002"><p>⭐⭐⭐⭐</p><p><b>“Ideal para contar a los más pequeños antes de dormir.”</b></p><p>Paqui · <i>La Brujilla y su amigo Stroich II</i></p></div></section>`);</script>
 <script data-goatcounter="https://nuriavivaslibros.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
-</html>
+<script>
+(function(){
+  function limpio(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  var titulos=document.querySelectorAll('h1,h2,h3');
+  var titulo=null;
+  for(var i=0;i<titulos.length;i++){
+    if(limpio(titulos[i].textContent).indexOf('capitulo 1')>-1){titulo=titulos[i];break;}
+  }
+  if(!titulo)return;
+  var caja=titulo.parentElement, parrafos=[];
+  while(caja && caja!==document.body){
+    parrafos=Array.from(caja.querySelectorAll('p')).filter(function(p){
+      return titulo.compareDocumentPosition(p)&4;
+    });
+    if(parrafos.length>1)break;
+    caja=caja.parentElement;
+  }
+  if(parrafos.length<2){
+    parrafos=Array.from(document.querySelectorAll('p')).filter(function(p){
+      return titulo.compareDocumentPosition(p)&4;
+    });
+  }
+  var boton=document.createElement('button');
+  boton.textContent='🎧 Escuchar el capítulo';
+  boton.style.cssText='display:block;margin:16px auto;padding:14px 22px;font-size:18px;border:none;border-radius:30px;cursor:pointer;';
+  titulo.parentNode.insertBefore(boton,titulo);
+  boton.onclick=function(){
+    if(speechSynthesis.speaking){speechSynthesis.cancel();boton.textContent='🎧 Escuchar el capítulo';return;}
+    var texto=parrafos.map(function(p){return p.textContent.trim();}).join('. ');
+    var trozos=texto.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[texto];
+    var voces=speechSynthesis.getVoices();
+    var voz=voces.find(function(v){return v.lang && v.lang.toLowerCase().indexOf('es')===0;});
+    trozos.forEach(function(trozo){
+      var u=new SpeechSynthesisUtterance(trozo.trim());
+      u.lang='es-ES';u.rate=0.95;if(voz)u.voice=voz;
+      speechSynthesis.speak(u);
+    });
+    boton.textContent='⏹️ Parar';
+    var reloj=setInterval(function(){
+      if(!speechSynthesis.speaking){boton.textContent='🎧 Escuchar el capítulo';clearInterval(reloj);}
+    },500);
+  };
+})();
+</script></html>
  
