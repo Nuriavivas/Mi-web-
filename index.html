@@ -250,5 +250,20 @@ document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.rem
     },500);
   };
 })();
+</script><script>
+(function(){
+var btns=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.indexOf('🎧')>-1;});
+if(!btns.length)return;
+var btn=btns[0];
+btns.slice(1).forEach(function(b){b.style.display='none';});
+var els=document.querySelectorAll('h1,h2,h3,p');
+var target=null;
+for(var i=0;i<els.length;i++){if(/tomo\s*1/i.test(els[i].textContent)){target=els[i];break;}}
+btn.style.position='static';
+btn.style.transform='none';
+btn.style.margin='10px 0';
+btn.style.display='inline-block';
+if(target){target.parentNode.insertBefore(btn,target.nextSibling);}
+})();
 </script></html>
  
