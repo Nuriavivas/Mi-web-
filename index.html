@@ -217,7 +217,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.classList.rem
       if(!speechSynthesis.speaking){boton.textContent='🎧 Escuchar el capítulo';clearInterval(reloj);}
     },500);
   };
-})();
+})();</script>
 <script>
 (function(){
   function limpio(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
